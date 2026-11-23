@@ -47,12 +47,13 @@ codex plugin add mattpocock-skills@lhotwll217-skills
 pi install git:github.com/lhotwll217/skills
 ```
 
-**Owner Operator.** Owner Operator loads skills from its workspace folder, not from Pi packages. It bundles its own copy of `writing-for-agents`, so the loop skips that one. Clone the repo and link the rest, each under its prefixed skill name:
+**Owner Operator.** From a clone of this repository, install or refresh the workspace skills with:
 
 ```bash
-git clone https://github.com/lhotwll217/skills.git
-for d in skills/plugins/{lotwell,pstack}/skills/*/ skills/plugins/mattpocock-skills/skills/{engineering,productivity}/*/; do n=$(sed -n 's/^name: *//p' "$d/SKILL.md" | head -1); [ "$n" = pocock-writing-for-agents ] || ln -sfn "$PWD/${d%/}" "${OO_HOME:-$HOME/.owner-operator}/workspace/skills/$n"; done
+python3 scripts/install-owner-skills.py
 ```
+
+The installer fetches GitHub `main` into a read-only release under `$OO_HOME/skill-releases` and switches the workspace links to it. Edit and test in your development checkout. Push or merge before refreshing the install. Owner Operator supplies its own `writing-for-agents`.
 
 **Any other agent.** The `skills` CLI installs named skills. It finds the `lotwell` and `pstack` skills from the repo root. Matt Pocock's skills need the plugin folder, which also holds skills he has not promoted, so name the ones you want:
 

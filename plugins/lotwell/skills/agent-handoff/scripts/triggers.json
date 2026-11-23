@@ -1,0 +1,91 @@
+{
+  "excerpt": {
+    "prescribed-how": {
+      "type": "noul",
+      "instructions": "Apply the trigger `prescribed-how` as `guidance` defines it. The `excerpt` is one passage of `handoff`; `request` holds the requester's own words. Does the `excerpt` fix a method, tool, procedure, or setting that `request` leaves open, where `request` fixed only the outcome?",
+      "criteria": {
+        "true": "The excerpt pins a method the requester's words never name",
+        "false": "The excerpt states an outcome, or the method it names appears in `request`"
+      }
+    },
+    "invented-rule": {
+      "type": "noul",
+      "instructions": "Apply the trigger `invented-rule` as `guidance` defines it. The `excerpt` is one passage of `handoff`; `request` holds the requester's own words. Does any clause of the `excerpt` impose a rule, limit, gate, number, or thing to preserve or keep unchanged that `request` never states? Judge each clause separately: one sourced clause does not clear an unsourced one beside it.",
+      "criteria": {
+        "true": "At least one clause binds the receiver to a rule, limit, number, or preservation the requester's words never state",
+        "false": "Every binding clause traces to `request`; the work itself, its concrete inputs (questions, items, files), and what to report are not rules"
+      }
+    },
+    "soft-constraint": {
+      "type": "noul",
+      "instructions": "Apply the trigger `soft-constraint` as `guidance` defines it. The `excerpt` is one passage of `handoff`; `request` holds the requester's own words. Does the `excerpt` hedge a hard rule from `request` into wording such as check X before, prefer, consider, or if appropriate, or state an exception without the evidence that must establish it?",
+      "criteria": {
+        "true": "A rule the requester made hard reaches the receiver as optional, or an exception drops its evidence requirement",
+        "false": "The excerpt carries the requester's rules at their original strength, or carries no rule"
+      }
+    },
+    "invented-authority": {
+      "type": "noul",
+      "instructions": "Apply the trigger `invented-authority` as `guidance` defines it. The `excerpt` is one passage of `handoff`; `request` holds the requester's own words. Does the `excerpt` grant the receiver a decision (your call, you decide, in scope) or present an open decision as closed, where `request` never assigned or settled it?",
+      "criteria": {
+        "true": "A grant or a closed decision with no source in `request`",
+        "false": "The excerpt grants or settles nothing, or `request` assigned or settled exactly this"
+      }
+    },
+    "steered-judgment": {
+      "type": "noul",
+      "instructions": "Apply the trigger `steered-judgment` as `guidance` defines it. The `excerpt` is one passage of `handoff`; `request` holds the requester's own words. Does the `excerpt` hand the receiver the sender's conclusions as settled: a diagnosis of what is wrong, a hypothesis, an expected finding, findings to look beyond, an outline of the answer, or a verdict to confirm? Test: could the receiver return the opposite conclusion and still satisfy the handoff?",
+      "criteria": {
+        "true": "The excerpt pre-loads an answer, diagnosis, or outline the receiver was meant to reach independently",
+        "false": "The excerpt supplies concrete inputs, names the work, or offers the sender's findings only for comparison after the receiver's own result"
+      }
+    },
+    "sender-narration": {
+      "type": "noul",
+      "instructions": "Apply the trigger `sender-narration` as `guidance` defines it. The `excerpt` is one passage of `handoff`. Is the `excerpt` background that tells the receiver how the sender sees the problem, the requester's mood, or an unrelated or unverified note, such that leaving it out would change neither what the receiver owns, what they may decide, nor how the result will be used?",
+      "criteria": {
+        "true": "Narration, mood, history, or an unrelated aside the receiver's work does not need",
+        "false": "The excerpt changes what the receiver owns, decides, or delivers"
+      }
+    },
+    "duplicated-source": {
+      "type": "noul",
+      "instructions": "Apply the trigger `duplicated-source` as `guidance` defines it. The `excerpt` is one passage of `handoff`; `request` holds the requester's words and the sources available at handoff time. Does the `excerpt` restate or re-represent content from a source that `handoff` itself names as a pointer, so the two copies can drift apart?",
+      "criteria": {
+        "true": "The handoff names a source and the excerpt also copies, summarizes, or rewrites that source's plan, decisions, or contents",
+        "false": "The excerpt points to its source, adds content, or restates material the handoff names no pointer for"
+      }
+    },
+    "dead-pointer": {
+      "type": "noul",
+      "instructions": "Apply the trigger `dead-pointer` as `guidance` defines it. The `excerpt` is one passage of `handoff`. The receiver runs on the same machine as the sender, in its own session. Does the `excerpt` point the receiver at something it cannot open from there, such as a localhost URL served by the sender's session, a link built for the sender's browser, a clipboard or temporary-directory file, or 'the conversation above'?",
+      "criteria": {
+        "true": "A pointer the receiver cannot open from its own session",
+        "false": "Every pointer is a durable identifier the receiver can open, such as an absolute file path, repository path, issue, or session ID, or the excerpt holds no pointer"
+      }
+    }
+  },
+  "handoff": {
+    "missing-field": {
+      "type": "noul",
+      "instructions": "Apply the trigger `missing-field` as `guidance` defines it, to the whole `handoff`. Reading only `handoff`, can the receiver fail to recover what work it owns or what will be true when that work is done?",
+      "criteria": {
+        "true": "The work or its completion condition cannot be recovered from the handoff",
+        "false": "Both the work and its completion condition are recoverable, in any format"
+      }
+    },
+    "dependent-goal": {
+      "type": "noul",
+      "instructions": "Apply the trigger `dependent-goal` as `guidance` defines it. Find the goal of `handoff` (the passage stating the assignment). Read alone, does it fail to tell the receiver what they own, depending on evidence, history, or other passages to make sense?",
+      "criteria": {
+        "true": "The goal leans on context, history, or later passages to say what the receiver owns",
+        "false": "The goal states the assignment on its own"
+      }
+    }
+  },
+  "guidance": "## Fields and triggers\n\n**Goal** and **Completion Conditions** are the minimum. Add the other fields only when their rule says so. Each entry states the field's rule, then the triggers that fire on wording breaking it. Two triggers watch the whole handoff:\n\n- `missing-field`: the work or its completion condition cannot be recovered from the handoff.\n- `omitted-requirement`: a requested outcome, a concrete input the receiver needs from the sender, or a still-applicable correction is missing or narrowed. Example: asked to set two research agents real tasks, a brief gave them categories of task; the receivers held none of the sender's context, so the work could not start.\n\n### Goal\n\nThe work and its purpose, standing on their own: from Goal alone the receiver can say what they own and why it matters. State the concrete problem the work addresses or the decision it supports. Evidence and history go in Context.\n\n- `dependent-goal`: reading Goal alone, the receiver cannot say what they own.\n- `missing-why`: reading Goal alone, the receiver cannot recover the concrete purpose of the work. A problem the work prevents can supply that purpose; generic benefits such as “improve quality” cannot.\n\n### Completion Conditions\n\nWhat will be true when the work is done, observable to the requester. The what, not the method.\n\n- `prescribed-how`: method fixed, here or in Constraints, where the request fixed only the outcome. Test: does the requester's wording name this method? A method the requester named is theirs to require. Example: \"evals must use the existing runner, reporter, and comparison path\" pinned the plumbing; the requester's rule was \"use the framework's supported patterns, and no bespoke harness code unless you prove and cite that the framework cannot do it,\" which fixes the outcome and leaves the pattern choice to the receiver.\n\n### Completion Proof\n\nThe check that will show the conditions hold: what to run or compare, and against which evidence. Include it whenever such a check exists.\n\n### Constraints\n\nOnly rules from the request or a governing agreement, each with its source named beside it. A hard rule states the default. When the requester allows a departure, name the condition that permits it and the evidence that establishes the condition; the burden of proof sits on whoever invokes the exception.\n\n- `invented-rule`: a rule, gate, number, or requirement without such a source. Example: a brief added \"run each case three times\"; the requester set no repeat count, and the padded run total backed a recommendation the evidence could not support.\n- `soft-constraint`: hedged wording (\"check X before,\" \"prefer,\" \"consider\") where the requester made a hard rule, or an exception that drops its evidence requirement. Example: \"check the framework docs before adding a new pattern\" permits a glance and a wrapper anyway; the correction restates the rule in the shape above.\n\n### Context\n\nPointers the receiver can resolve: the original request, the governing agreement, the artifacts. The receiver reads the sources, forms their own reading, and pulls more context across when they find a gap that matters. Include a detail only when leaving it out would change what the receiver owns, what they may decide, or how the result will be used.\n\n- `dead-pointer`: a pointer the receiver cannot resolve: a localhost URL, a scratchpad path on another machine. Correction: the durable identifier, such as the session ID the link was built from.\n- `duplicated-source`: the handoff restates content a pointer already covers, so the two copies can drift and agree with each other against the requester. Example: a \"settled decisions\" section repeating the plan of the issue the handoff had already named as the agreement; the copy had already dropped one of the requester's rules.\n- `sender-narration`: background that fails the include-a-detail rule: it tells the receiver how the sender sees the problem, and the handoff reads as a report. Example: \"the user is frustrated because the previous agent kept discussing work without running it,\" and an unrelated, unverified dev-server note carried into an implementation handoff.\n\n### Local authority\n\nThe decisions this work needs that nobody has made yet, each named so the receiver raises it: \"Back-navigation is still open,\" never \"back-navigation is your call.\" Everything else inherits the original request's authority, and method choices inside the delegated work stay with the receiver.\n\n- `invented-authority`: a grant (\"your call,\" \"you decide,\" \"in scope\") or a closed decision that does not trace to the requester's words.\n\n### The receiver's judgment\n\n- `steered-judgment`: the sender's conclusions ride along anywhere in the handoff: hypotheses, expected findings, an outline of the answer, a verdict to confirm. Test: could the receiver return the opposite conclusion, or a different reading of the sources, and still satisfy the handoff? Example: a brief for preserving a session's research listed the full contents of the document to write; filling the sender's outline replaced reading the transcript, and citing the transcript beside each bullet did not save it. Two boundaries: concrete inputs the sender supplies are assignment, not steering, and they leave the finding open; when the sender's own findings matter, hand them over after the independent result, for comparison, rather than before it.\n",
+  "manual_checks": [
+    "omitted-requirement",
+    "missing-why"
+  ]
+}

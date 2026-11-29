@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory(dir=store) as tmp:
     for pattern in ('lotwell/skills/*', 'pstack/skills/*', 'mattpocock-skills/skills/engineering/*', 'mattpocock-skills/skills/productivity/*'):
         for doc in (repo / 'plugins').glob(pattern + '/SKILL.md'):
             name = re.search(r'^name: *([\w-]+) *$', doc.read_text(), re.M)[1]
-            if name == 'pocock-writing-for-agents':
+            if name in ('pocock-writing-for-agents', 'pocock-handoff'):
                 continue
             dest = workspace / name
             rel = doc.parent.relative_to(repo / 'plugins')

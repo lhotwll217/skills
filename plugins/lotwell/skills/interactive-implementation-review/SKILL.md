@@ -48,14 +48,14 @@ Before research, ask the owner one question at a time for:
 2. any suspicion that the request compensates for a deeper design problem; and
 3. their prior rating of the current basis using the Current System Audit scale.
 
-Record these answers verbatim. Load and follow the model-invoked `grill-with-docs` skill for the
+Record these answers verbatim. Load and follow the model-invoked `pocock-grill-with-docs` skill for the
 repository-backed interview and its glossary and ADR trail.
 
 `grilling/README.md` indexes the grilling session and links the glossary changes, ADRs, prototypes,
 and research that shaped the design. Existing records remain authoritative at their established
 paths.
 
-**Complete when:** all three owner inputs are recorded, `grill-with-docs` has mapped the initial
+**Complete when:** all three owner inputs are recorded, `pocock-grill-with-docs` has mapped the initial
 design-tree frontier, and `grilling/README.md` points to the active grilling context.
 
 ## 3. Delegate the evidence branches
@@ -64,9 +64,9 @@ design-tree frontier, and `grilling/README.md` points to the active grilling con
 parent reasoning context:
 
 - the Current System Audit agent loads and follows the sibling
-  [`current-system-audit`](../current-system-audit/SKILL.md) skill and writes its native bundle under
+  `lotwell-current-system-audit` skill and writes its native bundle under
   `research/current-system-audit/`;
-- the Prior Art agent loads and follows the sibling [`prior-art`](../prior-art/SKILL.md) skill and
+- the Prior Art agent loads and follows the sibling `lotwell-prior-art` skill and
   writes its native bundle under `research/prior-art/`.
 
 Give each agent the source request, working repository, assigned output folder, pre-grilling answers,
@@ -84,7 +84,7 @@ bundles.
 ## 4. Close the grilling loop
 
 Read the decision-bearing findings from both research artifacts. Add every newly exposed decision to
-the design-tree frontier and continue `grill-with-docs`. Repeat evidence and questioning until the
+the design-tree frontier and continue `pocock-grill-with-docs`. Repeat evidence and questioning until the
 frontier is empty. Update the workspace README whenever an artifact becomes canonical or is
 superseded.
 
@@ -104,7 +104,7 @@ questions. Link each imported section to its complete research artifact and pres
 review is a self-contained decision record; the research bundles retain the deeper source trail.
 
 The hidden reference under each numbered heading defines that section's job. For prompts, tool
-descriptions, skills, or other agent-consumed documents, load and apply `writing-for-agents`; also
+descriptions, skills, or other agent-consumed documents, load and apply `pocock-writing-for-agents`; also
 apply the narrower prompt skills required by the affected file. Record those standards in both
 **Prompts and agent behavior** and **Style and repository standards**. Set a conditional section to
 `Not applicable` with its evidence-backed reason. Put choices awaiting the owner in Unresolved
@@ -118,7 +118,7 @@ choice appears in Unresolved Questions.
 ## 6. Review interactively
 
 Load and follow the sibling
-[`interactive-markdown-review`](../interactive-markdown-review/SKILL.md) skill. Open the canonical
+`lotwell-interactive-markdown-review` skill. Open the canonical
 Markdown as one continuous document using the launcher's temporary review directory.
 
 When the owner finishes a pass, read its Comments JSON and revise the canonical Markdown. Discuss any

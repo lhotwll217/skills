@@ -46,7 +46,7 @@ Compress repeated implement → review → fix cycles into expandable loop nodes
 
 ## 5. Render the durable HTML
 
-Load the sibling [`html-theme`](../html-theme/SKILL.md) skill and its `theme.css`. Follow the styling guidance in the orchestration grammar; the subject may require additional named theme colors.
+Load the sibling `lotwell-html-theme` skill and its `theme.css`. Follow the styling guidance in the orchestration grammar; the subject may require additional named theme colors.
 
 When the owner supplies a prior capture, use it as a quality reference rather than a template. The skill must also work without one. Prefer these views:
 

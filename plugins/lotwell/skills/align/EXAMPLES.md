@@ -4,9 +4,9 @@
 
 > **Request:** Rename `fetchUser` to `getUser` across the repo.
 >
-> **Alignment:** I'll rename its definition and call sites, including tests. It's internal to this repo, so an alias isn't needed. Confirm?
+> **Alignment:** I'll rename its definition and call sites, including tests. It's internal to this repo, so an alias isn't needed. Starting now.
 
-The repo establishes that the function is internal. If it were exported from a published package, preserving compatibility would instead be a consequential decision to settle before renaming.
+Nothing is open, so the work starts without waiting. The repo establishes that the function is internal. If it were exported from a published package, preserving compatibility would instead be a consequential decision to settle before renaming.
 
 ## Handoff
 
@@ -55,7 +55,7 @@ If the receiver had planned to apply its edits, the sender corrects that authori
 
 > **Request:** Enter this week's hours against these projects.
 >
-> **Alignment:** I'll enter the listed hours. Completion means the entries are saved in the timesheet; I'll identify any that fail to save. Confirm?
+> **Alignment:** I'll enter the listed hours. Completion means the entries are saved in the timesheet; I'll identify any that fail to save. Starting now.
 
 ## A question during authorized work
 

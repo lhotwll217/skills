@@ -7,7 +7,7 @@ import { mkdir, mkdtemp, readFile, realpath, rename, writeFile } from "node:fs/p
 import http from "node:http";
 import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const assetDirectory = join(scriptDirectory, "..", "assets");
@@ -619,7 +619,7 @@ async function runCli(arguments_) {
   });
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   runCli(process.argv.slice(2)).catch((error) => {
     process.stderr.write(`interactive-diff-review: ${error.message}\n`);
     process.exitCode = 1;

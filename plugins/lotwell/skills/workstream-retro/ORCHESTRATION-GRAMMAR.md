@@ -38,7 +38,7 @@ Pair every color with a label, symbol, or line style.
 
 ## Styling and Owner Operator house palette
 
-Keep `html-theme/theme.css` flat geometry and typography. When matching the Owner Operator workspace, use its terminal semantic palette as the concrete house style:
+Keep the `lotwell-html-theme` skill's `theme.css` flat geometry and typography. When matching the Owner Operator workspace, use its terminal semantic palette as the concrete house style:
 
 | Variable | Default meaning |
 |---|---|

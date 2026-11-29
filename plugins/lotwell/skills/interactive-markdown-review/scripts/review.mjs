@@ -2,11 +2,12 @@
 
 import { spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
+import { existsSync, realpathSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, realpath, rename, stat, writeFile } from "node:fs/promises";
 import http from "node:http";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 import { marked } from "../vendor/marked/marked.esm.js";
 
@@ -316,7 +317,8 @@ function parseArguments(arguments_) {
     index += 1;
   }
   if (!options.documentPath) throw new Error("--document is required");
-  options.themePath ??= join(scriptDirectory, "..", "..", "html-theme", "theme.css");
+  const themes = ["html-theme", "lotwell-html-theme"].map((name) => join(scriptDirectory, "..", "..", name, "theme.css"));
+  options.themePath ??= themes.find(existsSync) ?? themes[0];
   return options;
 }
 
@@ -362,7 +364,7 @@ async function runCli(arguments_) {
   });
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   runCli(process.argv.slice(2)).catch((error) => {
     process.stderr.write(`interactive-markdown-review: ${error.message}\n`);
     process.exitCode = 1;

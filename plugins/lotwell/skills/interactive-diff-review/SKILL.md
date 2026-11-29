@@ -52,7 +52,7 @@ The launcher binds to `127.0.0.1` on OS-assigned port `0`, prints the assigned U
 
 ## 3. Let the owner annotate
 
-The page stacks all files and hunks in one scroll. The owner ranks diff width and line totals above revisions, so full revisions stay under Details, and the viewer keeps its own `assets/review.css` apart from `html-theme`. The owner can highlight changed text on either side, add a nearby Comment, then Edit or Delete it. Every mutation atomically autosaves the minimal review schema to `review.json`; refreshing the page reloads it.
+The page stacks all files and hunks in one scroll. The owner ranks diff width and line totals above revisions, so full revisions stay under Details, and the viewer keeps its own `assets/review.css` apart from `lotwell-html-theme`. The owner can highlight changed text on either side, add a nearby Comment, then Edit or Delete it. Every mutation atomically autosaves the minimal review schema to `review.json`; refreshing the page reloads it.
 
 Internal anchors retain old/new side and structural selectors, while visible labels use `file:line`. Added lines and `+N` stay green; deleted lines and `−N` stay red. The page intentionally has no workflow states, Finish button, or raw-state panel.
 

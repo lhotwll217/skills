@@ -19,10 +19,10 @@ Scale the exchange with the ask's **vagueness**, how **load-bearing** each assum
    - **Assumptions:** each load-bearing one, with the evidence or decision that settles it, or marked open. For each open one, say whether the agreed work can explore it or it needs a decision first; ask for those decisions together, with a recommendation.
    - **Authority:** what you decide yourself, and what returns to the requester or others.
    - **Done when:** the evidence that makes the result usable or supports the next decision.
-   - **Shape:** the smallest view from the `show-me` skill of any parts, flow, or before and after in the work.
+   - **Shape:** when parts, flow, or before and after matter to the work, the smallest view from the `lotwell-show-me` skill.
 
 
-3. **Get confirmation.** End every say-back, however settled the work looks, by asking the requester to confirm or correct it, and start the work once they confirm. A confirmed shared purpose with explicitly open questions is enough to start joint exploration.
+3. **Get confirmation.** When a load-bearing assumption is open or being wrong is costly, ask the requester to confirm or correct the say-back, and start the work once they confirm. A settled request starts after its one-sentence say-back. A confirmed shared purpose with explicitly open questions is enough to start joint exploration.
 
 ## Authority
 

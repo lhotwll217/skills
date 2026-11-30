@@ -29,10 +29,10 @@ Use **Goal** and **Completion Conditions** in every handoff. Add the other field
 
 ## Lint
 
-Save the handoff and the requester’s words, including governing requirements, as files. With `jev` configured and on PATH, run from this skill’s directory:
+Save the handoff and the requester’s words, including governing requirements, as files. With `jev` configured and on PATH, run the script by its path inside this skill’s directory. Stay in your working directory; a later delegation starts wherever you are.
 
 ```sh
-python3 scripts/handoff-lint.py <handoff.md> --request <requester-words.md> --json
+python3 <this skill’s directory>/scripts/handoff-lint.py <handoff.md> --request <requester-words.md> --json
 ```
 
 Review the returned candidates and manual checks against the sources. For each confirmed defect, quote the wording or name the omission, explain how it changes the work, and correct it; dismiss a false alarm only with the requester’s wording that settles it; your own reasoning does not. Mark unavailable evidence unverified. Rerun after edits and show the final output with each disposition. A result is complete when every candidate and manual check is accounted for; an empty findings list alone is insufficient.

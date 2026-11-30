@@ -53,7 +53,7 @@ pi install git:github.com/lhotwll217/skills
 python3 scripts/install-owner-skills.py
 ```
 
-The installer fetches GitHub `main` into a read-only release under `$OO_HOME/skill-releases` and switches the workspace links to it. Edit and test in your development checkout. Push or merge before refreshing the install. Owner Operator supplies its own `writing-for-agents`.
+The installer fetches GitHub `main` into a read-only release under `$OO_HOME/skill-releases` and switches the workspace links to it. Edit and test in your development checkout. Push or merge before refreshing the install. Owner Operator supplies its own `writing-for-agents`, and the installer leaves out `pocock-handoff` so `lotwell-agent-handoff` is the workspace's one handoff skill.
 
 **Any other agent.** The `skills` CLI installs named skills. It finds the `lotwell` and `pstack` skills from the repo root. Matt Pocock's skills need the plugin folder, which also holds skills he has not promoted, so name the ones you want:
 

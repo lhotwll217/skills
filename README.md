@@ -95,7 +95,6 @@ claude plugin install lotwell@lhotwll217-skills || true
 | [prior-art](plugins/lotwell/skills/prior-art/SKILL.md) | Research implementations and standards with opened, pinned, quoted, linked, credible evidence. |
 | [seo-analytics-research](plugins/lotwell/skills/seo-analytics-research/SKILL.md) | Research SEO questions with live DataForSEO evidence. |
 | [show-me](plugins/lotwell/skills/show-me/SKILL.md) | Explain the current topic visually with the smallest diagram, sketch, or HTML view. Copied from [humanlayer/skills](https://github.com/humanlayer/skills/tree/653b6411c1f7/plugins/show-me) at `653b641` (MIT) and made model-callable; see its [README](plugins/lotwell/skills/show-me/README.md). align links to it by path. |
-| [updating-prompts](plugins/lotwell/skills/updating-prompts/SKILL.md) | Change an existing prompt — find the decision fork, choose the owning layer, ship the smallest delta that holds, validate the whole agent. |
 | [workstream-retro](plugins/lotwell/skills/workstream-retro/SKILL.md) | Reconstruct concurrent work as an interactive orchestration map with human checkpoints, delegated runs, reviews, reroutes, and outcomes. |
 | [writing-great-evals](plugins/lotwell/skills/writing-great-evals/SKILL.md) | Write and review eval definitions — one contract per eval, choose the grading seam, keep the grader lean, grade against a 0–4 scale. |
 
@@ -107,3 +106,4 @@ No longer maintained; kept for reference in [deprecated/](deprecated/).
 |---|---|
 | [pre-invent-the-wheel](deprecated/pre-invent-the-wheel/SKILL.md) | Find and vet converged open-source precedent before implementing non-trivial functionality from scratch. |
 | [premortem](deprecated/premortem/SKILL.md) | Find and handle assumption cliffs before substantial work, including ambiguity and related work that could be left stranded. |
+| [updating-prompts](deprecated/updating-prompts/SKILL.md) | Change an existing prompt by its smallest delta. Replaced by `writing-for-agents`. |

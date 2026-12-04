@@ -105,5 +105,5 @@ No longer maintained; kept for reference in [deprecated/](deprecated/).
 | Skill | Purpose |
 |---|---|
 | [pre-invent-the-wheel](deprecated/pre-invent-the-wheel/SKILL.md) | Find and vet converged open-source precedent before implementing non-trivial functionality from scratch. |
-| [updating-prompts](deprecated/updating-prompts/SKILL.md) | Change an existing prompt by its smallest delta. Replaced by `writing-for-agents`. |
 | [premortem](deprecated/premortem/SKILL.md) | Find and handle assumption cliffs before substantial work, including ambiguity and related work that could be left stranded. |
+| [updating-prompts](deprecated/updating-prompts/SKILL.md) | Change an existing prompt by its smallest delta. Replaced by `writing-for-agents`. |

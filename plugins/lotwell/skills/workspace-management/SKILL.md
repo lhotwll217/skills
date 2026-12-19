@@ -1,11 +1,11 @@
 ---
 name: lotwell-workspace-management
-description: Organize project files for a cold reader. Use when saving or locating work, changing a layout, recording decisions, sources, or standing instructions, or auditing a workspace.
+description: Organize project files so whoever arrives finds the next step for their job. Use when saving or locating work, changing a layout, recording decisions, sources, or standing instructions, or auditing a workspace.
 ---
 
 # Workspace management
 
-Leave work a **cold reader** can use: an agent holding only the filesystem can tell what each item is, reach the current work and its source, and continue it.
+Organize by **progressive disclosure**: the parent listing and index show whoever is working the next step toward the job they came for, not everything at once. With only the filesystem, an agent can tell what each item is, reach the current work and its source, and continue it.
 
 ## Steps
 
@@ -33,7 +33,7 @@ Leave work a **cold reader** can use: an agent holding only the filesystem can t
 
    Done when every saved claim names its speaker and source, and every reference you listed points to the new path.
 
-5. **Verify.** `check_layout.py` establishes paths and repository boundaries; a cold reader establishes meaning, including whether the names mean to them what they mean to you. Rerun the rows with `--delivered`. For a move, search for references to the old path. For a copy, diff it against the original. Then walk overview → detail → source from the parent listing as a cold reader. Done when you report both results and the first place a cold reader would guess, or that there is none.
+5. **Verify.** `check_layout.py` establishes paths and repository boundaries; walking the route establishes meaning, including whether the names mean to a newcomer what they mean to you. Rerun the rows with `--delivered`. For a move, search for references to the old path. For a copy, diff it against the original. Then walk overview → detail → source from the parent listing as someone arriving with a job and only the filesystem. Done when you report both results and the first place that walk would guess, or that there is none.
 
 ## Mechanisms
 
@@ -41,7 +41,7 @@ Leave work a **cold reader** can use: an agent holding only the filesystem can t
 | --- | --- |
 | Category folder | Two or more kinds share a parent |
 | `YYYY-MM-DD-` prefix | A date-bound artifact where the local convention carries no date |
-| `README.md` or index | The cold reader cannot tell from names and listing what is current, its source, or what to read next |
+| `README.md` or index | Names and listing alone don't show someone arriving for a job what is current, its source, or which page to open next |
 | `AGENTS.md` | The owner's words establish a standing rule. Place it at the nearest applicable directory; a `CLAUDE.md` there contains only `@AGENTS.md`. |
 | Topic document | Understanding of a subject will change and be reused |
 | Daily log | The project already keeps one: append a dated link to the change and its source session |

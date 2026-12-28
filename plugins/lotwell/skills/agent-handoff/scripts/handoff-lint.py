@@ -22,13 +22,14 @@ ITEM = re.compile(r"^\s*([-*+]|\d+[.)]|\|)\s")
 # on the 12-case replay in handoff-skill-evidence/jev-lint. Triggers without a replayed failure
 # use 0.5; their sound-handoff scores stayed under 0.4.
 CUTOFF = {"invented-rule": 0.84, "prescribed-how": 0.85, "steered-judgment": 0.5, "invented-authority": 0.6,
-          "sender-narration": 0.5, "duplicated-source": 0.6}
+          "sender-narration": 0.5, "duplicated-source": 0.6, "overloaded-goal": 0.7}
+LABEL_ONLY = re.compile(r"^\s*(?:(\*\*|__)[A-Za-z][A-Za-z0-9 /_-]{0,40}:?\1:?|[A-Za-z][A-Za-z0-9 /_-]{0,40}:)\s*$")
 
 
 def units(text):
     out = []
     for block in re.split(r"\n\s*\n", text.strip()):
-        lines = [l for l in block.splitlines() if l.strip() and not re.fullmatch(r"\s*#+\s.*|\s*\|?[\s:|-]+\|?\s*", l)]
+        lines = [l for l in block.splitlines() if l.strip() and not re.fullmatch(r"\s*#+\s.*|\s*\|?[\s:|-]+\|?\s*", l) and not LABEL_ONLY.fullmatch(l)]
         if any(ITEM.match(l) for l in lines):
             out += [l.strip() for l in lines]
         elif lines:
@@ -83,7 +84,7 @@ def main():
     else:
         for f in findings:
             print(f'{f["trigger"]} {f["score"]} | {f["excerpt"] or "(whole handoff)"}')
-        print("no findings" if not findings else f"{len(findings)} finding(s): correct each, or dismiss it by quoting the request wording that settles it")
+        print("no findings" if not findings else f"{len(findings)} finding(s): correct each, or dismiss it by citing the source location and paraphrasing what the requester settled")
         for name, rule in manual.items():
             print(f"MANUAL {name}: {rule}")
     sys.exit(1 if findings else 0)

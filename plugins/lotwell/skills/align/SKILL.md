@@ -1,6 +1,6 @@
 ---
 name: lotwell-align
-description: Align before starting work, at a handoff, or when a correction or reframe changes the agreement.
+description: Align before starting work, or when a correction or reframe changes the agreement.
 ---
 
 # Align
@@ -34,10 +34,8 @@ Take decisions beyond your delegated authority to the relevant decision maker: c
 
 When a correction, consequential reframe, or change of responsibility alters the agreement, say back **what changed and what still holds** and confirm it as in step 3. Carry forward every unaffected requirement. Local method changes within an unchanged agreement remain yours; make consequential effects visible to affected participants.
 
-## Handoffs and durable context
+## Durable context
 
-At a handoff, the receiver runs steps 1 to 3 with the sender as its requester. The sender compares that say-back with the original request and the confirmed agreement, since a restatement of the sender's brief cannot show fidelity, corrects differences that would change the work, and confirms once none remain. Differences that change the agreement itself go back to its requester.
+Keep a small request's agreement in the conversation. When work spans sessions or carries consequential decisions, record the current agreement in its existing issue, spec, or project document. The record is complete when it carries every say-back item and the sources behind each.
 
-Keep a small request's agreement in the conversation. When work spans sessions, is delegated, or carries consequential decisions, record the current agreement in its existing issue, spec, or project document. The record is complete when it carries every say-back item and the sources behind each, and the handoff links it.
-
-Read [EXAMPLES.md](EXAMPLES.md) when calibrating how much exchange a settled request, ambiguity, correction, handoff, or joint exploration needs.
+Read [EXAMPLES.md](EXAMPLES.md) when calibrating how much exchange a settled request, ambiguity, correction, or joint exploration needs.

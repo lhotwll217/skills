@@ -1,40 +1,33 @@
 ---
 name: lotwell-agent-handoff
-description: Draft or lint work sent to another agent or session. Use before delegation and when reviewing an existing handoff.
+description: Handoff when delegating work, resuming an agent assignment, or reviewing a draft before dispatch.
 ---
 
 # Agent handoff
 
-## Draft
+## Choose a tier
 
-1. Recover the requester’s original words, later corrections, and governing agreement. Search session history when needed. Done when you have the wording itself and resolvable source pointers, saved for the lint `--request` file. Do not paste those words as quotations in the handoff.
-2. Write the handoff using the fields below. Supply concrete inputs the receiver needs from you. Done when the receiver can identify the assignment and its completion conditions.
-3. Run the lint workflow below on the exact draft. Done when each finding and manual check has a source-grounded disposition.
-4. Show the requester the exact handoff and lint results before sending that same text. When approval is required, wait for it.
+1. **Reviewed** for a requested preview, consequential judgment, or unsettled scope or authority. Follow [Reviewed lint and approval](REVIEWED-LINT.md) before dispatch.
+2. **Exempt** for unchanged-scope resumes, bounded read-only helpers, and role-governed depth-2 workers with established authority. Reuse the assignment or dispatch with the minimum instructions and source pointers.
+3. **Routine** for bounded, reversible work with settled authority. Follow the sequence below.
 
-## Handoff contract
+## Routine
 
-Preserve every requested outcome, concrete input, and still-applicable correction. State them in plain language; do not quote the requester’s utterances in the handoff. Keep the receiver’s judgment independent: supply the cases to investigate, not a conclusion to confirm. Share your own findings after the independent result.
+1. **Check** the draft directly against the assignment, governing requirements, and applicable corrections. The brief is ready when it preserves every requested outcome, concrete input, and boundary, and the receiving harness, model, and effort are resolved.
+2. **Publish** a 2–4 line user-visible commentary message limited to the assignment, boundaries, and resolved model. Publish it in a separate message before calling the dispatch tool.
+3. **Dispatch** the checked brief unchanged once the summary is visible. Report the observed launch status and answer any remaining user questions.
+
+## Receiver
+
+Continue settled work. For each consequential open assumption, missing decision, or source conflict, report the affected work, the source, and the decision or evidence needed before resuming it.
 
 ## Fields
 
-Use **Goal** and **Completion Conditions** in every handoff. Add the other fields when relevant.
+Write **Goal** and **Completion Conditions** in your own words. Add the other fields when relevant.
 
-- **Goal:** the assignment and its concrete purpose, understandable from this field alone.
-- **Completion Conditions:** observable outcomes that establish completion. Leave methods to the receiver unless the requester prescribed them.
-- **Completion Proof:** how those outcomes will be checked.
-- **Constraints:** only requirements from the requester or governing agreement. Cite each source as a pointer (session, message, file, or agreement), never as a quotation of the requester’s words. Never invent a rule, gate, or number. Preserve hard rules and the evidence required for any exception.
-- **Context:** resolvable pointers to evidence, history, and artifacts. Point to sources rather than restating them; include background only if it changes the assignment, authority, or use of the result.
-- **Local authority:** name consequential decisions still open for the requester to settle. Preserve existing authority rather than granting or closing decisions on the requester’s behalf.
-
-## Lint
-
-Save the handoff and the requester’s words, including governing requirements, as files. With `jev` configured and on PATH, run the script by its path inside this skill’s directory. Stay in your working directory; a later delegation starts wherever you are.
-
-```sh
-python3 <this skill’s directory>/scripts/handoff-lint.py <handoff.md> --request <requester-words.md> --json
-```
-
-Review the returned candidates and manual checks against the sources. For each confirmed defect, quote the wording or name the omission, explain how it changes the work, and correct it; dismiss a false alarm only with the requester’s wording that settles it; your own reasoning does not. Mark unavailable evidence unverified. Rerun after edits and show the final output with each disposition. A result is complete when every candidate and manual check is accounted for; an empty findings list alone is insufficient.
-
-The JEV schema in `scripts/triggers.json` owns the evaluation criteria. The receiver uses the `lotwell-align` skill to confirm its understanding.
+- **Goal:** one standalone statement of the assignment and concrete purpose. Put prior history, sender state, and source pointers in **Context**, binding rules in **Constraints**, and verification in **Completion Conditions**. Supply cases to investigate when independent judgment matters; for a review, pass the subject and only an angle or focus the requester named.
+- **Completion Conditions:** observable outcomes that establish completion; leave methods to the receiver unless the requester named them.
+- **Completion Proof:** checks or evidence that confirm the completion conditions hold.
+- **Constraints:** binding rules from the requester or governing agreement, each paired with its source pointer (session, message, file, or agreement) in plain language rather than a quote. Preserve hard rules and the evidence required for any exception; omit unrequested rules, gates, or numbers.
+- **Context:** resolvable pointers to evidence, history, and artifacts. Include background only when omitting it would change scope, authority, or use of the result; omit rejected or unsettled drafts, outlines, and sender-context narration. Label any necessary hypothesis.
+- **Local authority:** open consequential owner decisions about scope, external state, or product/UX. Leave routine execution, formatting, file paths, and structure to the receiver; preserve existing authority rather than granting or closing decisions.

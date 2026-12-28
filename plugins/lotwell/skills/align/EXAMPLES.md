@@ -8,14 +8,6 @@
 
 Nothing is open, so the work starts without waiting. The repo establishes that the function is internal. If it were exported from a published package, preserving compatibility would instead be a consequential decision to settle before renaming.
 
-## Handoff
-
-> **Brief:** Review the question-asking skill against the research and the owner's feedback. Read-only.
->
-> **Receiver's alignment:** Purpose: find why the skill's outputs miss the big picture. Result: a verdict with quoted causes and sourced edits; I apply nothing. Open: whether to run the current skill for fresh outputs, since every existing output predates it. I recommend yes. I'll start once you confirm.
-
-If the receiver had planned to apply its edits, the sender corrects that authority before confirming.
-
 ## Ambiguous artifact
 
 > **Request:** Make a shared folder.
